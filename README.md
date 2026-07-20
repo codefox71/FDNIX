@@ -51,3 +51,5 @@ sudo tools/install.sh /dev/sdX
 ## Notes
 
 This project is intentionally small and educational. The filesystem is block-based and supports directories, device nodes, and symlink-like entries.
+
+- If the BIOS or computer does not expose a compatible disk interface, FDNIX may fail to load the kernel from disk and will fall back to safe mode.
