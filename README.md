@@ -53,3 +53,9 @@ sudo tools/install.sh /dev/sdX
 This project is intentionally small and educational. The filesystem is block-based and supports directories, device nodes, and symlink-like entries.
 
 - If the BIOS or computer does not expose a compatible disk interface, FDNIX may fail to load the kernel from disk and will fall back to safe mode.
+- In safe mode, the bootloader provides a simple debug shell with the following commands:
+  - `ld` — list the detected boot drive type
+  - `syshlt` — halt the CPU
+  - `mnt` — attempt to load the kernel from disk again
+  - `bkn` — boot the kernel if it can be loaded
+  - `sulk` — suppress errors and try to load the kernel into RAM
