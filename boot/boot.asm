@@ -70,7 +70,19 @@ parse_safe_command:
     cmp al, 's'
     jne .check_m
     cmp byte [si+1], 'y'
-    je .do_syshlt
+    jne .check_sulk
+    cmp byte [si+2], 's'
+    jne .unknown_safe_cmd
+    cmp byte [si+3], 'h'
+    jne .unknown_safe_cmd
+    cmp byte [si+4], 'l'
+    jne .unknown_safe_cmd
+    cmp byte [si+5], 't'
+    jne .unknown_safe_cmd
+    call cmd_syshlt
+    ret
+
+.check_sulk:
     cmp byte [si+1], 'u'
     jne .unknown_safe_cmd
     cmp byte [si+2], 'l'
@@ -225,23 +237,18 @@ init_serial:
 safe_mode_msg db "SAFE", 0x0D, 0x0A, 0
 safe_mode_prompt db "> ", 0
 unknown_safe_cmd_msg db "?", 0x0D, 0x0A, 0
-list_drives_msg db "D:", 0x0D, 0x0A, 0
+list_drives_msg db "D", 0x0D, 0x0A, 0
 drive_floppy_msg db "F", 0x0D, 0x0A, 0
 drive_hdd_msg db "H", 0x0D, 0x0A, 0
-syshlt_msg db "HALT", 0x0D, 0x0A, 0
-mounting_msg db "LOAD", 0x0D, 0x0A, 0
-booting_msg db "BOOT", 0x0D, 0x0A, 0
-sulk_msg db "SULK", 0x0D, 0x0A, 0
-sulk_fail_msg db "FAIL", 0x0D, 0x0A, 0
-mount_fail_msg db "FAIL", 0x0D, 0x0A, 0
-boot_fail_msg db "ERR", 0x0D, 0x0A, 0
-cmd_ld_str db "ld", 0
-cmd_syshlt_str db "syshlt", 0
-cmd_mount_str db "mnt", 0
-cmd_boot_kernel_str db "bkn", 0
-cmd_sulk_str db "sulk", 0
+syshlt_msg db "H", 0x0D, 0x0A, 0
+mounting_msg db "L", 0x0D, 0x0A, 0
+booting_msg db "B", 0x0D, 0x0A, 0
+sulk_msg db "S", 0x0D, 0x0A, 0
+sulk_fail_msg db "F", 0x0D, 0x0A, 0
+mount_fail_msg db "F", 0x0D, 0x0A, 0
+boot_fail_msg db "E", 0x0D, 0x0A, 0
 boot_retry db 0
-line times 16 db 0
+line times 8 db 0
 
 newline db 0x0D, 0x0A, 0
 
