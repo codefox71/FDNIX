@@ -18,6 +18,9 @@ start:
     call init_serial
     pop dx
 
+    mov byte [boot_retry], 2
+
+load_kernel:
     mov ax, 0x1000
     mov es, ax
     xor bx, bx
@@ -28,9 +31,23 @@ start:
     mov dh, 0
     mov dl, [boot_drive]
     int 0x13
-    jc boot_fail
+    jc .retry
 
     jmp 0x1000:0x0000
+
+.retry:
+    dec byte [boot_retry]
+    jnz load_kernel
+    mov si, safe_mode_msg
+    call print_string
+    call safe_mode
+
+safe_mode:
+    mov si, safe_mode_prompt
+    call print_string
+.safe_loop:
+    hlt
+    jmp .safe_loop
 
 boot_fail:
     mov si, boot_fail_msg
@@ -68,7 +85,10 @@ init_serial:
     out dx, al
     ret
 
+safe_mode_msg db "Boot failed twice, entering RAM safe mode", 0x0D, 0x0A, 0
+safe_mode_prompt db "SAFE MODE: no disk available, using RAM only", 0x0D, 0x0A, 0
 boot_fail_msg db "FDNIX boot failure", 0
+boot_retry db 0
 
 times 510-($-$$) db 0
     dw 0xAA55
